@@ -277,6 +277,18 @@ alternatively, you can mount: <code>/etc/localtime:/etc/localtime:ro
             <td>⬜️</td>
         </tr>
         <tr>
+            <td><code>WEBHOOK_URL</code></td>
+            <td>When set, a JSON payload is sent with an HTTP POST to this URL when the server is starting, has stopped, or has failed. See <a href="../configuration/misc-options/#server-lifecycle-webhook">server lifecycle webhook</a>.</td>
+            <td><code></code></td>
+            <td>⬜️</td>
+        </tr>
+        <tr>
+            <td><code>WEBHOOK_SERVER_INFO</code></td>
+            <td>Comma-separated list of environment variable names, such as <code>TYPE,VERSION,MOTD</code>, to include with their values as server info in the webhook payload</td>
+            <td><code></code></td>
+            <td>⬜️</td>
+        </tr>
+        <tr>
             <td><code>PROXY</code></td>
             <td>You may configure the use of an HTTP/HTTPS proxy by passing the proxy's URL</td>
             <td><code>false</code></td>
