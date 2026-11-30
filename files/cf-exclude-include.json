@@ -232,6 +232,9 @@
         "openstairs"
       ]
     },
+    "terrafirmagreg-modern": {
+      "forceIncludes": ["wakes-reforged"]
+    },
     "valhelsia-5": {
       "excludes": ["modernfix"]
     },
