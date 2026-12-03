@@ -214,6 +214,9 @@
         "mob-player-animator"
       ]
     },
+    "new-christmas-modpack": {
+      "forceIncludes": ["particular-reforged"]
+    },
     "nuclear-tech-integrated": {
       "overridesExclusions": [
         "mods/custommainmenu-*.jar",
