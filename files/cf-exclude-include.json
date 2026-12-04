@@ -124,7 +124,6 @@
     "particle-effects-reforged",
     "particle-rain",
     "particular",
-    "particular-reforged",
     "reauth",
     "rebind-narrator",
     "reblured",
@@ -190,9 +189,6 @@
     "better-mc-forge-bmc4": {
       "forceIncludes": ["wakes-reforged"]
     },
-    "beyond-depth": {
-      "forceIncludes": ["particular-reforged"]
-    },
     "craftoria": {
       "forceIncludes": ["tmrv"]
     },
@@ -203,19 +199,10 @@
       "forceIncludes": ["icon-leading-tooltip"]
     },
     "ftb-stoneblock-4": {
-      "forceIncludes": [
-        "particular-reforged",
-        "ctm"
-      ]
+      "forceIncludes": ["ctm"]
     },
     "mc-eternal-2": {
-      "forceIncludes": [
-        "particular-reforged",
-        "mob-player-animator"
-      ]
-    },
-    "new-christmas-modpack": {
-      "forceIncludes": ["particular-reforged"]
+      "forceIncludes": ["mob-player-animator"]
     },
     "nuclear-tech-integrated": {
       "overridesExclusions": [
