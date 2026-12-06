@@ -279,7 +279,7 @@ function handleGenericPacks() {
       cp -R -f "${base_dir}"/* /data
       rm -rf $original_base_dir
 
-      if isTrue "${SKIP_GENERIC_PACK_CHECKSUM:-false}"; then
+      if isTrue "${SKIP_GENERIC_PACK_CHECKSUM:-false}" || isTrue "${FORCE_GENERIC_PACK_UPDATE:-false}"; then
         log "Skipping generic pack(s) checksum"
       else
         log "Saving generic pack(s) checksum"
