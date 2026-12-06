@@ -7,6 +7,8 @@
 : "${OVERRIDE_SERVER_PROPERTIES:=true}"
 : "${SKIP_SERVER_PROPERTIES:=false}"
 : "${ENABLE_WHITELIST:=}"
+: "${SERVER_PORT:=25565}"
+export SERVER_PORT
 
 function customizeServerProps {
   local firstSetup=$1
