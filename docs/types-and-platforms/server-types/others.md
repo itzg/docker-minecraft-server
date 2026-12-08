@@ -34,6 +34,9 @@ Configuration options with defaults:
 - `FORCE_REDOWNLOAD`=false
 - `LIMBO_SCHEMA_FILENAME`=default.schem
 - `LEVEL`="Default;${LIMBO_SCHEMA_NAME}"
+- `SERVER_PORT`=25565
+
+  Limbo's own `server.properties` defaults `server-port` to 30000, but the container sets it to 25565 like the other server types.
 
 !!! note
 
