@@ -16,6 +16,8 @@ services:
       # MODRINTH_VERSION: 98odLiu9
       # MODRINTH_VERSION: 1.6.1.4
       # MODRINTH_VERSION: "Cobblemon [Fabric] 1.6.1.4"
+      # or follow the newest 1.6.x release
+      # MODRINTH_VERSION: "1.6.*"
     volumes:
       # attach the relative directory 'data' to the container's /data path
       - ./data:/data

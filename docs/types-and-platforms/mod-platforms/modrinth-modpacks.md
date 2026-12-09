@@ -34,6 +34,22 @@ Instead of auto resolving, a specific version of modpack file can be specified b
 
 ![](../../img/modrinth-version-id.drawio.png)
 
+Instead of pinning one version, `MODRINTH_VERSION` can be a pattern with `*` wildcards, such as `1.*` or `1.8.*`. Each `*` matches any sequence of characters, and the pattern needs to match the whole version number or name.
+
+With a pattern, the newest matching version is selected on each startup, so the server follows new releases within the version line. For example, `1.*` resolves to the newest `1.x` release and stays on it even after the modpack publishes `2.0`.
+
+!!! example
+
+    In a Compose file
+    ```yaml
+      environment:
+        MODPACK_PLATFORM: MODRINTH
+        MODRINTH_MODPACK: cobblemon-fabric
+        MODRINTH_VERSION: "1.8.*"
+    ```
+
+`VERSION`, `MODRINTH_LOADER`, and `MODRINTH_MODPACK_VERSION_TYPE` still apply, so the newest matching version is picked for the requested Minecraft version, mod loader, and version type. If nothing is left to pick, such as when the pattern only matches beta versions while releases are requested, the container exits with an error before downloading the modpack.
+
 ## Ignore missing files
 
 Some mods, such as [MCInstance Loader](https://modrinth.com/mod/mcinstance-loader), use temporary files from the modpack and delete them when finished. In order to avoid the installer from detecting the absent file(s) and re-installing, those files can be ignored by passing a comma, newline delimited list or, a file globbing pattern to `MODRINTH_IGNORE_MISSING_FILES`.
