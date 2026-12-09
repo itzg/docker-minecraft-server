@@ -386,6 +386,10 @@ You can set a link to a custom resource pack and set it's checksum using the `RE
 
 You can enforce the resource pack on clients by setting `RESOURCE_PACK_ENFORCE` to `TRUE` (default: `FALSE`).
 
+!!! note
+
+    `RESOURCE_PACK` needs to be an `http://` or `https://` URL since each player's client downloads the pack from it. A path to a file in the container, such as one in `/data`, won't work, and a warning is logged at startup when the value isn't an http(s) URL.
+
 ### Level / World Save Name
 
 You can switch between world saves by setting `LEVEL`, which maps to the [level-name](https://minecraft.wiki/w/Server.properties#level-name) property. The default is "world":
