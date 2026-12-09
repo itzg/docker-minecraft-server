@@ -417,6 +417,8 @@ If you must, the server port can be set like:
 
 **however**, be sure to change your port mapping accordingly and be prepared for some features to break.
 
+When `SERVER_PORT` is not set, `server-port` is set to the default of 25565, so removing the variable reverts the port.
+
 ### Custom server properties
 
 Some mods/plugins utilize custom `server.properties` entries which can be declared via the `CUSTOM_SERVER_PROPERTIES` environment variable. The contents must be newline delimited `name=value` pairs.
