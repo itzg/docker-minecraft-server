@@ -107,6 +107,12 @@ function customizeServerProps {
     esac
   fi
 
+  # Players' clients download the resource pack themselves, so a file in the container won't work
+  if [[ ${RESOURCE_PACK:-} ]] && ! [[ ${RESOURCE_PACK} =~ ^https?:// ]]; then
+    logWarning "RESOURCE_PACK is set to '${RESOURCE_PACK}', which is not an http(s) URL."
+    logWarning "         Players download the resource pack from that URL, so a file in the container or /data won't work."
+  fi
+
   setPropertiesArgs=(
     --definitions "/image/property-definitions.json"
   )
