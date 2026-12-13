@@ -372,7 +372,12 @@ function normalizeMemSize() {
   # limit into bytes. Bash arithmetic is integer-only, so percentages cannot
   # use a 0.01 scale factor.
   local input=${1?}
-  local val=${input:0:-1}
+  local val=$input
+  case ${input,,} in
+  *[kmg%])
+    val=${input:0:-1}
+    ;;
+  esac
   local scale=1
   local mem
 
