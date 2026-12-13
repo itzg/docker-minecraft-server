@@ -1,0 +1,102 @@
+#!/bin/bash
+
+function writeMcHealthConfig() {
+  local baseDataDir=${1?Missing required data directory}
+  local mode=${2?Missing required health check mode}
+  local modePath="${baseDataDir}/.mc-health-mode"
+  local legacyJsonConfigPath="${baseDataDir}/.mc-health.json"
+  local legacyEnvConfigPath="${baseDataDir}/.mc-health.env"
+  local tmpModePath
+
+  case "$mode" in
+    default|disabled|old-server-list-ping|server-list-ping|proxy)
+      ;;
+    *)
+      return 1
+      ;;
+  esac
+
+  rm -f "$legacyJsonConfigPath" "$legacyEnvConfigPath"
+  if [[ $mode == default ]]; then
+    rm -f "$modePath"
+    return
+  fi
+
+  if ! tmpModePath=$(mktemp "${modePath}.XXXXXX"); then
+    return 1
+  fi
+  if ! printf '%s\n' "$mode" > "$tmpModePath"; then
+    rm -f "$tmpModePath"
+    return 1
+  fi
+  if ! mv -f "$tmpModePath" "$modePath"; then
+    rm -f "$tmpModePath"
+    return 1
+  fi
+}
+
+function configureMcHealth() {
+  local baseDataDir=${1?Missing required data directory}
+  local mode=default
+
+  if isFamily NATIVE; then
+    :
+  elif versionLessThan 'b1.8'; then
+    mode=disabled
+  elif versionLessThan 1.3; then
+    mode=old-server-list-ping
+  elif versionLessThan 1.7; then
+    mode=server-list-ping
+  elif isTrue "$USES_PROXY_PROTOCOL"; then
+    mode=proxy
+  fi
+
+  writeMcHealthConfig "$baseDataDir" "$mode"
+}
+
+function loadMcHealthConfig() {
+  local modePath=${1?Missing required health check mode path}
+  local mode=default
+  MC_HEALTH_EXTRA_ARGS=()
+
+  if [[ -e "$modePath" || -L "$modePath" ]]; then
+    if ! IFS= read -r mode < "$modePath" && [[ -z $mode ]]; then
+      echo "Invalid health check mode in $modePath" >&2
+      return 1
+    fi
+
+    case "$mode" in
+      default|disabled|old-server-list-ping|server-list-ping|proxy)
+        ;;
+      *)
+        echo "Invalid health check mode in $modePath" >&2
+        return 1
+        ;;
+    esac
+
+    if ! { printf '%s' "$mode" | cmp -s "$modePath" - || printf '%s\n' "$mode" | cmp -s "$modePath" -; }; then
+      echo "Invalid health check mode in $modePath" >&2
+      return 1
+    fi
+  fi
+
+  case "$mode" in
+    default) ;;
+    disabled) DISABLE_HEALTHCHECK=true ;;
+    old-server-list-ping) MC_HEALTH_EXTRA_ARGS+=(--use-old-server-list-ping) ;;
+    server-list-ping) MC_HEALTH_EXTRA_ARGS+=(--use-server-list-ping) ;;
+    proxy) MC_HEALTH_EXTRA_ARGS+=(--use-proxy) ;;
+  esac
+}
+
+function runMcHealth() {
+  if isTrue "${DISABLE_HEALTHCHECK}"; then
+    echo "Healthcheck disabled"
+    return 0
+  elif isTrue "${ENABLE_AUTOPAUSE}" && [[ "$( ps -ax -o stat,comm | grep 'java' | awk '{ print $1 }')" =~ ^T.*$ ]]; then
+    echo "Java process suspended by Autopause function"
+    return 0
+  else
+    mc-monitor status "${MC_HEALTH_EXTRA_ARGS[@]}" --host "${SERVER_HOST:-localhost}" --port "${SERVER_PORT:-25565}"
+  fi
+}

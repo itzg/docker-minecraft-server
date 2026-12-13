@@ -14,6 +14,8 @@ A [Cleanroom server](https://cleanroommc.com/) can be automatically downloaded, 
 
 Cleanroom is a loader specifically for Minecraft 1.12.2, so `VERSION` will be ignored. By default, the latest version of Cleanroom will be selected. You can also choose a specific Cleanroom version by setting `CLEANROOM_LOADER_VERSION` with that version, such as "0.7.0".
 
+The **loader** versions can be located at the [Download Cleanroom page](https://download.cleanroommc.com/).
+
 !!! example
 
     ```shell
