@@ -22,4 +22,4 @@ PyYAML==6.0.4
 pyyaml_env_tag==1.1
 six==1.17.0
 watchdog==7.1.1
-zensical==0.1.4
+zensical==0.1.5
