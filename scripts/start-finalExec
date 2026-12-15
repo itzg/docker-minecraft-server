@@ -202,6 +202,12 @@ fi
 if [[ ${STOP_SERVER_DELAY_COMMAND} ]]; then
   mcServerRunnerArgs+=(--stop-server-delay-command "${STOP_SERVER_DELAY_COMMAND}")
 fi
+if [[ ${WEBHOOK_URL:-} ]]; then
+  mcServerRunnerArgs+=(--webhook-url "${WEBHOOK_URL}")
+  if [[ ${WEBHOOK_SERVER_INFO:-} ]]; then
+    mcServerRunnerArgs+=(--webhook-server-info "${WEBHOOK_SERVER_INFO}")
+  fi
+fi
 if isTrue "${ENABLE_SSH}"; then
   mcServerRunnerArgs+=(--remote-console)
 fi

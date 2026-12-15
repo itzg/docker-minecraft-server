@@ -71,6 +71,49 @@ The `STOP_SERVER_ANNOUNCE_DELAY` can be bypassed by sending a `SIGUSR1` signal t
 
         docker compose kill --signal SIGUSR1
 
+## Server Lifecycle Webhook
+
+To be notified when the Minecraft server is starting, has stopped, or has failed, set `WEBHOOK_URL` to a URL that accepts an HTTP `POST` with a JSON body. Setting the variable enables the webhook.
+
+`WEBHOOK_SERVER_INFO` can be set to a comma-separated list of environment variable names, such as `TYPE,VERSION,MOTD`. Those variables and their values are included as `serverInfo` in each request. No other variables are included and ones that are not set are left out.
+
+```yaml
+    environment:
+      EULA: "TRUE"
+      WEBHOOK_URL: http://notifier:8080/minecraft
+      WEBHOOK_SERVER_INFO: TYPE,VERSION,MOTD
+```
+
+The `event` field of the JSON body is one of the following:
+
+| `event`    | Sent when                                                                                |
+|------------|------------------------------------------------------------------------------------------|
+| `starting` | The server process was started, which is after the image's setup has finished            |
+| `stopped`  | The server process exited with a zero exit status                                        |
+| `failed`   | The server process exited with a non-zero exit status, which is provided in `exitStatus` |
+
+For example, a server that crashed results in a request like
+
+```json
+{
+  "event": "failed",
+  "exitStatus": 1,
+  "serverInfo": {
+    "TYPE": "PAPER",
+    "VERSION": "1.21.10",
+    "MOTD": "A Minecraft Server"
+  }
+}
+```
+
+!!! note
+
+    The `starting` event only indicates that the server process was started. It does not indicate that the server is ready to accept connections.
+
+    Nothing is sent when the container fails during setup, such as when downloading the server or mods fails, since that happens before the server process is started.
+
+Each request is attempted once with a timeout of 5 seconds. A failed request is logged and does not affect the server. The requests are sent by [mc-server-runner](https://github.com/itzg/mc-server-runner#webhook), so they are not sent when using a [custom server runner](#custom-server-runner) that doesn't support the webhook arguments.
+
 ## Configuration Options for Minecraft Server Health Monitoring
 
 The image tags include specific variables to simplify configuration for monitoring the health of a Minecraft server:
