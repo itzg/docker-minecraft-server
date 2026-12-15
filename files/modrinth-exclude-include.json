@@ -111,6 +111,11 @@
       "excludes": [
         "cloth-config"
       ]
+    },
+    "zombie-invade-100-days": {
+      "overridesExclusions": [
+        "mods/citresewn-*.jar"
+      ]
     }
   }
 }
