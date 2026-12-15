@@ -166,5 +166,8 @@ When the environment variable `VERSION_FROM_MODRINTH_PROJECTS` is set to "true" 
 `MODRINTH_PROJECTS_DEFAULT_VERSION_TYPE`
 : The version type is used to determine the newest version to use from each project. The allowed values are `release` (default), `beta`, `alpha`. Setting to `beta` will pick up both release and beta versions. Setting to `alpha` will pick up release, beta, and alpha versions.
 
+`IGNORE_FAILED_UPGRADES`
+: When set to `true` and resolving or downloading the projects fails, such as Modrinth being unavailable or rate limiting requests, a warning is logged and the previously installed files are kept so the server can still start. Files newly downloaded during the failed attempt are removed. This only applies when the projects were installed successfully before, and it does not ignore invalid project references. The server might be incomplete or incompatible with clients until the next successful start. Default is `false`.
+
 `MODRINTH_LOADER`
 : When using a custom server, set this to specify which loader type will be requested during lookups
