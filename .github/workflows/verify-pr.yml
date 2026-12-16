@@ -48,7 +48,7 @@ jobs:
         # JAVA 17:
           - variant: java17
             # jammy doesn't work until minecraft updates to https://github.com/netty/netty/issues/12343
-            baseImage: eclipse-temurin:17-jre-focal
+            baseImage: eclipse-temurin:17-jre
             platforms: linux/amd64
             mcVersion: 1.20.4
             # For GLIBC_2.34 support
