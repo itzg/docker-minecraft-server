@@ -14,7 +14,7 @@ mkdocstrings==1.0.8
 mkdocstrings-python==2.0.11
 packaging==26.4
 pathspec==1.1.1
-platformdirs==4.14.9
+platformdirs==4.14.10
 Pygments==2.21.0
 pymdown-extensions==13.1.2
 python-dateutil==4.0.0
@@ -22,4 +22,4 @@ PyYAML==6.0.4
 pyyaml_env_tag==1.1
 six==1.17.0
 watchdog==7.1.1
-zensical==0.1.5
+zensical==0.1.6
