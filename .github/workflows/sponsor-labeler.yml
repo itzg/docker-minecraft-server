@@ -14,7 +14,8 @@ jobs:
     permissions:
       issues: write
       pull-requests: write
-    uses: itzg/github-workflows/.github/workflows/sponsor-labeler.yml@main
+    # itzg/github-workflows publishes no releases, this is main as of 2026-12-14
+    uses: itzg/github-workflows/.github/workflows/sponsor-labeler.yml@9a16c0e60d53ba5ed0a58b296e45b0edeef9394e
     with:
       author: ${{ github.event.issue.user.login || github.event.pull_request.user.login }}
       number: ${{ github.event.issue.number || github.event.pull_request.number }}

@@ -14,7 +14,7 @@ jobs:
     # If forked, changed to your username to enable auto-releases
     if: github.repository_owner == 'itzg'
     steps:
-      - uses: zenengeo/github-auto-release-action@main
+      - uses: zenengeo/github-auto-release-action@2026.8.0
         with:
           stable-duration: 3d
           force-duration: 14d

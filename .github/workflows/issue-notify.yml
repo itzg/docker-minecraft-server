@@ -17,7 +17,8 @@ jobs:
     # the Discord notifier posts with the webhook secret and does not use the job token
     permissions:
       contents: read
-    uses: itzg/github-workflows/.github/workflows/issues-notify-discord.yml@main
+    # itzg/github-workflows publishes no releases, this is main as of 2026-12-14
+    uses: itzg/github-workflows/.github/workflows/issues-notify-discord.yml@9a16c0e60d53ba5ed0a58b296e45b0edeef9394e
     with:
       triageLabel: 'status/needs triage'
     secrets:
