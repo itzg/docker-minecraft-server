@@ -14,6 +14,9 @@ on:
 jobs:
   notify:
     if: github.repository_owner == 'itzg'
+    # the Discord notifier posts with the webhook secret and does not use the job token
+    permissions:
+      contents: read
     uses: itzg/github-workflows/.github/workflows/issues-notify-discord.yml@main
     with:
       triageLabel: 'status/needs triage'

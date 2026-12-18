@@ -124,12 +124,19 @@ jobs:
       PUSH: ${{ github.repository_owner == 'itzg' }}
       IMAGE_AUTHOR: "Geoff Bourne <itzgeoff@gmail.com>"
     runs-on: ubuntu-22.04
+    permissions:
+      contents: read
+      # push to ghcr.io with the job token
+      packages: write
+      # lets the gha cache exporter list existing cache entries
+      actions: read
     steps:
       - name: Checkout
         uses: actions/checkout@v7
         with:
           # for build-files step
           fetch-depth: 0
+          persist-credentials: false
 
       - name: Docker meta
         id: meta

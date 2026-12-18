@@ -3,6 +3,11 @@ on:
   schedule:
     - cron: "0 14 * * *"
   workflow_dispatch:
+
+# The release is created with the GH_TOKEN secret below, the job token is not used
+permissions:
+  contents: read
+
 jobs:
   auto-release:
     runs-on: ubuntu-latest

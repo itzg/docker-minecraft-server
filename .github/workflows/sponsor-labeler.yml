@@ -10,6 +10,10 @@ on:
 
 jobs:
   label-sponsor:
+    # the called workflow labels the issue or pull request and requests these two scopes
+    permissions:
+      issues: write
+      pull-requests: write
     uses: itzg/github-workflows/.github/workflows/sponsor-labeler.yml@main
     with:
       author: ${{ github.event.issue.user.login || github.event.pull_request.user.login }}
