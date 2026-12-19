@@ -1,5 +1,5 @@
 ### Summary
-<!-- A concise, hand-written summary of what changed and why. -->
+<!-- A concise, handwritten summary of what changed and why. -->
 
 ### Open Questions & Trade-offs (if any)
 <!-- List any questions for the maintainer and brief trade-offs right here so they are easy to spot. Delete this section if not applicable. -->
