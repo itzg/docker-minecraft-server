@@ -5,10 +5,10 @@ export TARGET
 set -euo pipefail
 
 # Update and install packages
-apt-get update
+apt-get -o Acquire::Retries=3 --error-on=any update
 # shellcheck disable=SC2086
 DEBIAN_FRONTEND=noninteractive \
-apt-get install -y \
+apt-get -o Acquire::Retries=3 install -y \
   imagemagick \
   file \
   sudo \
