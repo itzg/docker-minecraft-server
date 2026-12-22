@@ -21,7 +21,7 @@ I am the sole maintainer of this project, so my review time is limited. Accounta
 * **Match project standards:** Ensure your changes follow the existing code style, structure, and conventions in this repository.
 * **Prefer `mc-image-helper` for complex logic:** This project started primarily with Bash scripts, but moderate or more complex logic should be implemented in [`mc-image-helper`](https://github.com/itzg/mc-image-helper). Its feature changes will be released there first, after which this image can integrate the feature. Consider this image the integration and distribution layer, not the place for complex logic.
 * **Write a concise summary by hand:** Start your PR description with a short summary of *what* changed and *why*. Avoid uncurated, overly verbose LLM-generated descriptions.
-* **No AI co-authors:** Do not list AI tools as co-authors in commits.
+* **AI attribution:** Use an `Assisted-by: <tool>` trailer for AI-assisted commits. Do not list AI tools as co-authors.
 * **Mark rough drafts clearly:** If you are stuck or want early feedback, mark the PR as a draft and state clearly where you need input.
 
 Contributions that appear to be unreviewed LLM output or do not meet these expectations may be closed without review.
