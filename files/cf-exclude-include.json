@@ -114,6 +114,7 @@
     "neoculus",
     "no-nv-flash",
     "no-recipe-book",
+    "nolijium",
     "not-enough-animations",
     "oculus",
     "ok-zoomer",
@@ -183,7 +184,9 @@
   "globalForceIncludes": [
     "simply-tooltips",
     "sdm-ui-lib",
-    "geckolibbetterfps"
+    "geckolibbetterfps",
+    "libtooltips",
+    "fancy-tab-sections"
   ],
   "modpacks": {
     "all-of-fabric-6": {
