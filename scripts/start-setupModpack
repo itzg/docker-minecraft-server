@@ -321,6 +321,16 @@ function handleModrinthProjects() {
       loader="${TYPE,,}"
     fi
 
+    local args=()
+    if isTrue "${IGNORE_FAILED_UPGRADES:-false}"; then
+      # Older helper builds, including Java 8, don't have this option
+      if mc-image-helper has-feature modrinth ignore-failed-upgrades; then
+        args+=(--ignore-failed-upgrades)
+      else
+        logWarning "IGNORE_FAILED_UPGRADES is not supported by this image variant"
+      fi
+    fi
+
     mc-image-helper modrinth \
       --output-directory=/data \
       --world-directory="${LEVEL:-world}" \
@@ -328,7 +338,8 @@ function handleModrinthProjects() {
       --game-version="${VERSION}" \
       --loader="$loader" \
       --download-dependencies="$MODRINTH_DOWNLOAD_DEPENDENCIES" \
-      --allowed-version-type="$MODRINTH_PROJECTS_DEFAULT_VERSION_TYPE"
+      --allowed-version-type="$MODRINTH_PROJECTS_DEFAULT_VERSION_TYPE" \
+      "${args[@]}"
   fi
 }
 
