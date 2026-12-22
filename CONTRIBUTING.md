@@ -1,3 +1,17 @@
+# Contributing Guidelines
+
+Thank you for taking the time to contribute! This document provides guidelines for contributing to this project, including setup instructions, pull request title conventions, and PR requirements.
+
+## Pull Request & Commit Title Conventions
+
+To keep release notes clear and manageable, please follow these title guidelines:
+
+- **No Type Prefixes:** Do NOT prefix PR or commit titles with types like `fix:`, `feat:`, or `chore:` (labels are used to track pull request types).
+- **Functional Area Prefixes:** If a change applies to a specific functional area, prefix the title with its short identifier (e.g., `cf:` for CurseForge capabilities).
+    - **Good:** `cf: add support for custom API key parameters`
+    - **Good:** `modrinth: improve cache invalidation handling`
+    - **Avoid:** `fix: fix broken CurseForge endpoint`
+
 ## AI/LLM-Assisted Contributions and Review Expectations
 
 I am the sole maintainer of this project, so my review time is limited. Accountability for any contribution rests with the human author, not with an AI tool. You are welcome to use LLMs to help write or analyze code, provided you follow these expectations:
@@ -11,3 +25,17 @@ I am the sole maintainer of this project, so my review time is limited. Accounta
 * **Mark rough drafts clearly:** If you are stuck or want early feedback, mark the PR as a draft and state clearly where you need input.
 
 Contributions that appear to be unreviewed LLM output or do not meet these expectations may be closed without review.
+
+## Development & Documentation Resources
+
+For detailed instructions on developing, testing, and updating documentation, refer to the documentation guides:
+
+- **Developing and Testing Changes:** Refer to [Development Guidelines](https://docker-minecraft-server.readthedocs.io/en/latest/misc/contributing/development/) for details on local environment setup, adding server types, using development copies of tools, and running test containers.
+- **Documentation Changes:** Refer to [Contributing Documentation](https://docker-minecraft-server.readthedocs.io/en/latest/misc/contributing/docs/) for details on contributing site documentation updates.
+
+## Submitting a Pull Request
+
+- **Check Existing Issues:** Make sure there isn't already an open issue or active PR covering the same topic.
+- **Format Titles:** Confirm the PR title matches the prefix rules (`cf:`, `modrinth:`, etc.) without type prefixes (`fix:`, `feat:`).
+- **Fill Out description:** Provide context, explain testing performed, and add any required AI disclaimers.
+- **CI Status:** Ensure all GitHub Actions / continuous integration checks pass.
