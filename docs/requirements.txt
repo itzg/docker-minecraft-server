@@ -16,7 +16,7 @@ packaging==26.4
 pathspec==1.1.1
 platformdirs==4.16.0
 Pygments==2.21.0
-pymdown-extensions==13.1.2
+pymdown-extensions==14.0.1
 python-dateutil==4.0.0
 PyYAML==6.0.5
 pyyaml_env_tag==1.1
