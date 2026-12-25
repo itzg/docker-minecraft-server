@@ -5,7 +5,7 @@ services:
     environment:
       EULA: "TRUE"
       SETUP_ONLY: "TRUE"
-      GENERATE_LOG4J2_CONFIG: "true"
+      GENERATE_LOG4J2_CONFIG: "TRUE"
       LOG_CONSOLE_FORMAT: json
     volumes:
       - ./data:/data

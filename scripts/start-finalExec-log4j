@@ -58,7 +58,7 @@ fi
 LOGFILE="${SERVER_DIR}/log4j2.xml"
 if isFamily NATIVE; then
   : # Native server, so no log4j configuration
-elif ${useGeneratedLogs}; then
+elif isTrue "${useGeneratedLogs}"; then
   # Set up log configuration defaults
   : "${LOG_LEVEL:=info}"
   : "${ROLLING_LOG_MAX_FILES:=1000}"
