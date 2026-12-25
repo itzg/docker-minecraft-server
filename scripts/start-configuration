@@ -20,11 +20,6 @@ IFS=$'\n\t'
 : "${RCON_PORT:=25575}"
 export ENABLE_RCON RCON_PORT
 
-: "${MEMORY=1G}"
-: "${INIT_MEMORY=${MEMORY}}"
-: "${MAX_MEMORY=${MEMORY}}"
-export MEMORY INIT_MEMORY MAX_MEMORY
-
 shopt -s nullglob
 
 isDebugging && set -x
@@ -184,6 +179,11 @@ if [[ ${LOAD_ENV_FROM_ARCHIVE:-} ]]; then
     exit 1
   fi
 fi
+
+: "${MEMORY=1G}"
+: "${INIT_MEMORY=${MEMORY}}"
+: "${MAX_MEMORY=${MEMORY}}"
+export MEMORY INIT_MEMORY MAX_MEMORY
 
 export DECLARED_TYPE=${TYPE^^}
 export DECLARED_VERSION="$VERSION"
