@@ -774,6 +774,25 @@ function buildDownloadList() {
   echo "$result"
 }
 
+# Exports the lists of default Paper config files to download to allow for consistent patching
+# $1: base URL of the config repo, or empty to use the default one
+# $2...: additional, top-level config files specific to the server type
+function setPaperDownloadDefaults() {
+  local repoUrl=${1:-https://raw.githubusercontent.com/Shonz1/minecraft-default-configs/main}
+  shift
+  local topLevelConfigs=(bukkit.yml spigot.yml "$@")
+
+  if versionLessThan 1.19; then
+    topLevelConfigs+=(paper.yml)
+  else
+    DOWNLOAD_DEFAULT_CONFIGS=$(buildDownloadList "$repoUrl" "$VERSION" paper-global.yml paper-world-defaults.yml)
+    export DOWNLOAD_DEFAULT_CONFIGS
+  fi
+
+  DOWNLOAD_DEFAULTS=$(buildDownloadList "$repoUrl" "$VERSION" "${topLevelConfigs[@]}")
+  export DOWNLOAD_DEFAULTS
+}
+
 function firstArrayElement {
   local -n a="$1"
   if (( ${#a[@]} )); then

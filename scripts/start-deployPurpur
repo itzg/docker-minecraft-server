@@ -4,7 +4,6 @@ IFS=$'\n\t'
 
 : "${PURPUR_BUILD:=LATEST}"
 : "${PURPUR_DOWNLOAD_URL:=}"
-: "${PURPUR_CONFIG_REPO:=}"
 : "${CLEAN_SERVER_LIBRARIES:=true}"
 
 # shellcheck source=start-utils
@@ -46,11 +45,7 @@ fi
 
 applyResultsFile ${resultsFile}
 
-if [[ "${PURPUR_CONFIG_REPO}" ]]; then
-  defaultTopLevelConfigs=(bukkit.yml spigot.yml purpur.yml)
-  DOWNLOAD_DEFAULTS=$(buildDownloadList "$PURPUR_CONFIG_REPO" "$VERSION" "${defaultTopLevelConfigs[@]}")
-  export DOWNLOAD_DEFAULTS
-fi
+setPaperDownloadDefaults "${PURPUR_CONFIG_REPO:-}" purpur.yml
 
 # Normalize on Spigot for later operations
 export FAMILY=SPIGOT

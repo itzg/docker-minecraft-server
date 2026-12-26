@@ -147,6 +147,8 @@ You can automatically download optimized or custom configuration files (e.g., `b
 | Pufferfish | `PUFFERFISH_CONFIG_REPO` |
 | Purpur | `PURPUR_CONFIG_REPO` |
 
+When not set, the default Bukkit, Spigot, and Paper configuration files are downloaded from [Shonz1/minecraft-default-configs](https://github.com/Shonz1/minecraft-default-configs) for each of those server types. Files that already exist are not replaced.
+
 ### Server Properties
 
 You can also download a base `server.properties` file using `SERVER_PROPERTIES_REPO_URL`.
