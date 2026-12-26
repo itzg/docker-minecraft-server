@@ -10,7 +10,7 @@ handleDebugMode
 : "${PAPER_CHANNEL:=default}"
 : "${PAPER_DOWNLOAD_URL:=}"
 : "${PAPER_CUSTOM_JAR:=}"
-: "${PAPER_CONFIG_DEFAULTS_REPO:=${PAPER_CONFIG_REPO:=https://raw.githubusercontent.com/Shonz1/minecraft-default-configs/main}}"
+: "${PAPER_CONFIG_DEFAULTS_REPO:=${PAPER_CONFIG_REPO:=}}"
 : "${CLEAN_SERVER_LIBRARIES:=true}"
 
 resultsFile=/data/.paper.env
@@ -56,18 +56,7 @@ else
   applyResultsFile ${resultsFile}
 fi
 
-defaultTopLevelConfigs="bukkit.yml spigot.yml"
-if versionLessThan 1.19; then
-  defaultTopLevelConfigs+=" paper.yml"
-else
-  # Download default configs to allow for consistent patching
-  DOWNLOAD_DEFAULT_CONFIGS=$(buildDownloadList "$PAPER_CONFIG_DEFAULTS_REPO" "$VERSION" paper-global.yml paper-world-defaults.yml)
-  export DOWNLOAD_DEFAULT_CONFIGS
-fi
-
-# Download top-level configs to allow for consistent patching
-DOWNLOAD_DEFAULTS=$(buildDownloadList "$PAPER_CONFIG_DEFAULTS_REPO" "$VERSION" $defaultTopLevelConfigs)
-export DOWNLOAD_DEFAULTS
+setPaperDownloadDefaults "$PAPER_CONFIG_DEFAULTS_REPO"
 
 # Normalize on Spigot for downstream operations
 export FAMILY=SPIGOT
