@@ -775,10 +775,10 @@ function buildDownloadList() {
 }
 
 # Exports the lists of default Paper config files to download to allow for consistent patching
-# $1: base URL of the config repo, or empty to use the default one
+# $1: base URL of the config repo, or empty to use CONFIG_DEFAULTS_REPO or the default one
 # $2...: additional, top-level config files specific to the server type
 function setPaperDownloadDefaults() {
-  local repoUrl=${1:-https://raw.githubusercontent.com/Shonz1/minecraft-default-configs/main}
+  local repoUrl=${1:-${CONFIG_DEFAULTS_REPO:-https://raw.githubusercontent.com/Shonz1/minecraft-default-configs/main}}
   shift
   local topLevelConfigs=(bukkit.yml spigot.yml "$@")
 

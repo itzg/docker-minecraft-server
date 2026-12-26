@@ -146,8 +146,9 @@ You can automatically download optimized or custom configuration files (e.g., `b
 | Paper | `PAPER_CONFIG_REPO` |
 | Pufferfish | `PUFFERFISH_CONFIG_REPO` |
 | Purpur | `PURPUR_CONFIG_REPO` |
+| Any of these | `CONFIG_DEFAULTS_REPO` |
 
-When not set, the default Bukkit, Spigot, and Paper configuration files are downloaded from [Shonz1/minecraft-default-configs](https://github.com/Shonz1/minecraft-default-configs) for each of those server types. Files that already exist are not replaced.
+`CONFIG_DEFAULTS_REPO` is used when the variable specific to the server type is not set. When neither is set, the default Bukkit, Spigot, and Paper configuration files are downloaded from [Shonz1/minecraft-default-configs](https://github.com/Shonz1/minecraft-default-configs) for each of those server types. Files that already exist are not replaced.
 
 ### Server Properties
 
