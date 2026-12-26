@@ -90,6 +90,8 @@ To use a custom server jar or class files, set `TYPE` to "CUSTOM" and continue w
 
 The custom jar to be used can be set with `CUSTOM_SERVER` as either a URL to download or the path to a file within the container.
 
+A downloaded jar is named from the response's `Content-Disposition` header or, when that isn't provided, from the URL's path. Set `CUSTOM_JAR_NAME` to use a specific filename instead, such as `CUSTOM_JAR_NAME=server.jar`.
+
 Alternatively, the final `-jar` invocation can be replaced by setting `CUSTOM_JAR_EXEC` to "`-cp <classpath> <classname>`" or "`-jar <jar file>`" form, such as
 
 ```
