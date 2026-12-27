@@ -12,13 +12,15 @@ BACKUPS = Path(os.environ.get("PANEL_BACKUPS", "/backups"))
 STATIC = Path(__file__).parent / "static"
 PORT = int(os.environ.get("PANEL_PORT", "8090"))
 EXTRA_HOSTS = {h.strip().lower() for h in os.environ.get("PANEL_HOSTS", "").split(",") if h.strip()}
-# Same names Docker Compose uses for this repository, so an existing world is kept.
+# Docker files the world under this name, so changing it would hide an existing world.
 PROJECT = os.environ.get("MC_PROJECT", "docker-minecraft-server")
 SERVICE = "mc"
+# The names shown by "docker ps".
+GAME_NAME, TUNNEL_NAME = "server-game", "server-tunnel"
 VOLUME = f"{PROJECT}_data"
 IMAGE = "itzg/minecraft-server:latest"
 TUNNEL_IMAGE = "ghcr.io/playit-cloud/playit-agent:latest"
-HELPER = os.environ.get("PANEL_IMAGE", "minecraft-panel")
+HELPER = os.environ.get("PANEL_IMAGE", "server-panel")
 SESSION_DAYS = 30
 
 
@@ -63,7 +65,7 @@ def explain(err):
     if "cannot connect to the docker" in low or "failed to connect to the docker" in low:
         return "Docker isn't running on the host computer."
     if "port is already allocated" in low or "address already in use" in low:
-        return "Port 25565 is already used by another program or Minecraft server. Stop that one first."
+        return "Port 25565 is already used by another program or game server. Stop that one first."
     if "no space left" in low:
         return "The disk is full. Free some space, then try again."
     if "toomanyrequests" in low:
@@ -122,7 +124,7 @@ appleskin"""
 # What a server that already existed was using when it doesn't say otherwise.
 BEFORE = {"TYPE": "VANILLA", "VERSION": "LATEST", "MODRINTH_PROJECTS": "", "MEMORY": 1}
 FIELDS = [
-    dict(key="MOTD", group="Game", label="Server message", type="text", max=100, default="A Minecraft server",
+    dict(key="MOTD", group="Game", label="Server message", type="text", max=100, default="Our server",
          help="Shown under the server's name in the game's server list."),
     dict(key="DIFFICULTY", group="Game", label="Difficulty", type="choice", default="easy",
          options=[["peaceful", "Peaceful"], ["easy", "Easy"], ["normal", "Normal"], ["hard", "Hard"]]),
@@ -277,12 +279,12 @@ def write_compose(s):
     services = {}
     if (s.get("tunnel") or {}).get("key"):
         # Shares Minecraft's own network, so playit finds the game at 127.0.0.1:25565.
-        services["playit"] = {"image": TUNNEL_IMAGE, "restart": "unless-stopped", "network_mode": f"service:{SERVICE}",
+        services["playit"] = {"image": TUNNEL_IMAGE, "container_name": TUNNEL_NAME, "restart": "unless-stopped", "network_mode": f"service:{SERVICE}",
                               "depends_on": [SERVICE], "environment": {"SECRET_KEY": s["tunnel"]["key"]}}
     save("server.json", {
         "name": PROJECT,
         "services": {**services, SERVICE: {
-            "image": IMAGE, "restart": "unless-stopped", "tty": True, "stdin_open": True,
+            "image": IMAGE, "container_name": GAME_NAME, "restart": "unless-stopped", "tty": True, "stdin_open": True,
             "stop_grace_period": "90s", "ports": ["25565:25565"], "volumes": [mount],
             "environment": {k: esc(x) for k, x in env.items()},
         }},
@@ -417,7 +419,7 @@ def bring_tunnel():
             docker("pull", "-q", TUNNEL_IMAGE, timeout=1800)
         compose_up("playit")
     except Problem as e:
-        raise Problem(f"Minecraft is on, but the public address isn't connected. {e}", 502)
+        raise Problem(f"The server is on, but the public address isn't connected. {e}", 502)
 
 
 def drop_tunnel(remove=False):
@@ -879,14 +881,14 @@ def post_join_check(b):
     if not t.get("address"):
         raise Problem("Add the address from playit first.")
     if not running(find()):
-        raise Problem("Turn the Minecraft server on first, then check again.", 409)
+        raise Problem("Turn the server on first, then check again.", 409)
     host, _, port = t["address"].partition(":")
     where = (host, int(port)) if port else find_srv(host) or (host, 25565)
     try:
         answer = ping(*where)
         assert isinstance(answer, dict) and "version" in answer
     except (OSError, ValueError, AssertionError):
-        raise Problem("No Minecraft server answered at that address. Check that the tunnel in playit points to 127.0.0.1 port 25565, "
+        raise Problem("No server answered at that address. Check that the tunnel in playit points to 127.0.0.1 port 25565, "
                       "then wait a minute and check again.", 502)
     return {"reply": "It works. People can join from any network."}
 

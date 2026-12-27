@@ -76,7 +76,7 @@ function drawStatus() {
   p.disabled = !!s.job || st === "unknown";
   $("restart").hidden = !(st === "on" || st === "problem");
   $("restart").disabled = !!s.job;
-  document.title = `${HEAD[st]} | Minecraft server`;
+  document.title = `${HEAD[st]} | Server`;
   drawCrowd(st === "on" ? s.online : 0);
 }
 
@@ -176,7 +176,7 @@ async function players() {
 }
 
 async function share(address) {
-  const text = `Join our Minecraft server (Java Edition): ${address}`;
+  const text = `Join our server in Minecraft Java Edition: ${address}`;
   try {
     if (navigator.share && matchMedia("(pointer: coarse)").matches) await navigator.share({ text });
     else { await navigator.clipboard.writeText(address); toast("Address copied"); }
@@ -196,7 +196,7 @@ async function joinPage() {
     el("form", { onsubmit: e => { e.preventDefault(); save(e.submitter, "Saved"); } },
       el("ol", { className: "steps" },
         el("li", {}, el("p", {}, "Make a playit account and choose Docker on its ", out("setup page", "https://playit.gg/account/setup/wizard/new-account/docker/docker-name"), ". It shows a secret key."), field("Secret key", key)),
-        el("li", {}, el("p", {}, j.hasKey ? (on ? "Your key is saved and the server is on, so go to the next step." : "Your key is saved. Turn the Minecraft server on.") : "Save the key, then turn the Minecraft server on."), !j.hasKey && el("button", { className: "block quiet" }, "Save key")),
+        el("li", {}, el("p", {}, j.hasKey ? (on ? "Your key is saved and the server is on, so go to the next step." : "Your key is saved. Turn the server on.") : "Save the key, then turn the server on."), !j.hasKey && el("button", { className: "block quiet" }, "Save key")),
         el("li", {}, el("p", {}, "In playit, open ", out("Tunnels", "https://playit.gg/account/tunnels"), " and create one for Minecraft Java. Use local address 127.0.0.1 and port 25565. Copy the address it gives you."), field("Public address", address))),
       el("label", { className: "tick" }, only, el("span", {}, "Only let in people on the allowed list", el("small", { className: "soft", style: "display:block" }, "Strangers can find public servers, so keep this on. Add your friends' names in Players while the server is on."))),
       !j.accounts && el("p", { className: "err" }, "Minecraft account checks are off, so anyone could join using a friend's name. Turn them on in Settings before going public."),
@@ -328,7 +328,7 @@ async function boot() {
       el("label", { className: "tick" }, eula, el("span", {}, "I accept the ", el("a", { href: "https://aka.ms/MinecraftEULA", target: "_blank", rel: "noopener" }, "Minecraft EULA")))], "Set password",
       async () => { if (p.value !== again.value) throw new Error("The two passwords don't match."); await api("setup", { password: p.value, eula: eula.checked }); });
   }
-  if (!s.signedIn) { const p = pass("current-password"); return gate("Minecraft server", "", [field("Password", p)], "Sign in", () => api("login", { password: p.value })); }
+  if (!s.signedIn) { const p = pass("current-password"); return gate("Server", "", [field("Password", p)], "Sign in", () => api("login", { password: p.value })); }
   document.body.classList.add("in");
   $("hero").hidden = $("tabs").hidden = false;
   $("tabs").replaceChildren(...Object.entries(PAGES).filter(([, [t]]) => t).map(([k, [t]]) => { const b = el("button", { onclick: () => show(k) }, t); b.dataset.tab = k; return b; }));

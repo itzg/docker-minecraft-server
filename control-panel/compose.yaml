@@ -1,9 +1,11 @@
+# Docker files the password and settings under this name. Changing it would start from scratch.
 name: minecraft-panel
 
 services:
   panel:
     build: .
-    image: minecraft-panel
+    image: server-panel
+    container_name: server-panel
     restart: unless-stopped
     init: true
     ports:
@@ -11,7 +13,7 @@ services:
       # Tailscale Funnel passes visitors from the internet to it.
       - "127.0.0.1:8090:8090"
     volumes:
-      # Lets the site turn the Minecraft server on and off.
+      # Lets the site turn the game server on and off.
       # This also gives it full control of Docker, so keep the password safe.
       - /var/run/docker.sock:/var/run/docker.sock
       - state:/state

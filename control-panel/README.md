@@ -1,4 +1,4 @@
-# Our Minecraft server
+# Our server
 
 A Fabric 26.3 server that only runs when you want to play, with a website to control it from any phone or laptop.
 
@@ -149,6 +149,16 @@ Minecraft stays off if it was off before.
 ## Change mods or the version
 
 Both are in **Settings**. Back up first, and check on [Modrinth](https://modrinth.com/mods) that every mod in the list supports the version you want. Avoid `LATEST`, because it can move to a version that some mods don't support yet.
+
+## The containers
+
+| Container | What it is |
+|---|---|
+| `server-panel` | The website |
+| `server-game` | Minecraft. It shows **Exited** when the server is off. |
+| `server-tunnel` | The public game address |
+
+`docker ps -a` lists them, and `docker logs -f server-game` shows Minecraft's messages. Turn the server on and off from the website rather than with `docker start` or `docker stop`.
 
 ## If something goes wrong
 
