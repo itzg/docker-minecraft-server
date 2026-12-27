@@ -1,0 +1,21 @@
+name: minecraft-panel
+
+services:
+  panel:
+    build: .
+    image: minecraft-panel
+    restart: unless-stopped
+    init: true
+    ports:
+      # Only this computer can reach the site directly.
+      # Tailscale Funnel passes visitors from the internet to it.
+      - "127.0.0.1:8090:8090"
+    volumes:
+      # Lets the site turn the Minecraft server on and off.
+      # This also gives it full control of Docker, so keep the password safe.
+      - /var/run/docker.sock:/var/run/docker.sock
+      - state:/state
+      - ./backups:/backups
+
+volumes:
+  state: {}

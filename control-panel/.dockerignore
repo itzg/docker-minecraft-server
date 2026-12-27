@@ -1,0 +1,4 @@
+backups
+*.md
+.gitignore
+compose.yaml
