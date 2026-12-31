@@ -1,5 +1,7 @@
 #!/bin/bash
 
+. "/image/scripts/start-utils"
+
 warning "mcstatus is deprecated; calling mc-monitor instead"
 
 ##### mcstatus shim for mc-monitor
@@ -15,4 +17,4 @@ args=(--host ${parts[0]})
 if [[ ${#parts[*]} -gt 1 ]]; then
     args+=(--port ${parts[1]})
 fi
-exec mc-monitor ${args[@]}
+exec mc-monitor status ${args[@]}
