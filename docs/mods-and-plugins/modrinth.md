@@ -139,6 +139,17 @@ When combined with [`VERSION_FROM_MODRINTH_PROJECTS`](#version-from-projects), o
 
     Optional projects marked with `?` in listing files (`@/path/to/file.txt`) are supported ; the `?` is parsed from each line the same way as inline entries.
 
+## Skip dependency expansion per project
+
+A project entry can be marked with a `|` to skip expanding and downloading its dependencies. This is useful when a transitive dependency is not desired. This will override the `MODRINTH_DOWNLOAD_DEPENDENCIES` setting for that project.
+
+```yaml
+      MODRINTH_PROJECTS: |
+        fabric-api
+        lithium
+        spawn-animations|
+```
+
 ## Version from Projects
 
 When the environment variable `VERSION_FROM_MODRINTH_PROJECTS` is set to "true" the Minecraft [`VERSION`](../versions/minecraft.md) will be automatically determined by looking at the most recent version of Minecraft that is supported by all the projects provided in `MODRINTH_PROJECTS`.
