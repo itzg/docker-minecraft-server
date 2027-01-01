@@ -30,9 +30,9 @@ shopt -s nullglob
 isDebugging && set -x
 
 if isTrue "$PREFER_IPV6"; then
-  MC_IMAGE_HELPER_OPTS+="-Djava.net.preferIPv6Addresses=true -Djava.net.preferIPv6Stack=true"
+  MC_IMAGE_HELPER_OPTS+=" -Djava.net.preferIPv6Addresses=true -Djava.net.preferIPv6Stack=true"
   export MC_IMAGE_HELPER_OPTS
-  JVM_DD_OPTS+="java.net.preferIPv6Addresses=true java.net.preferIPv6Stack=true"
+  JVM_DD_OPTS+=" java.net.preferIPv6Addresses=true java.net.preferIPv6Stack=true"
   export JVM_DD_OPTS
 fi
 
