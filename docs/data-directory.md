@@ -6,6 +6,10 @@ Everything the container manages is located under the **container's** `/data` pa
 
     The container path `/data` is pre-declared as a volume, so if you do nothing then it will be allocated as an anonymous volume. As such, it is subject to removal when the container is removed. 
 
+!!! note "Backups"
+
+    For automated backups of `/data`, see [itzg/docker-mc-backup](https://github.com/itzg/docker-mc-backup) (listed on [Related Projects](misc/related-projects.md)).
+
 ### Attaching data directory to host filesystem
 
 In most cases the easiest way to persist and work with the minecraft data files is to use [bind mounts](https://docs.docker.com/storage/bind-mounts/) with the `-v` argument to map a directory on your host machine to the container's `/data` directory. In the following example, the path `/home/user/minecraft-data` **must be** a directory on your host machine:
