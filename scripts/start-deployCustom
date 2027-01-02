@@ -3,24 +3,36 @@
 : "${CUSTOM_SERVER:=}"
 : "${GENERIC_PACK:=}"
 : "${CUSTOM_JAR_EXEC:=}"
+: "${CUSTOM_JAR_NAME:=}"
 
 # shellcheck source=start-utils
 . "$(dirname "$0")/start-utils"
 isDebugging && set -x
 
 if isURL "${CUSTOM_SERVER}"; then
-  filename=$(basename "${CUSTOM_SERVER}")
-  export SERVER=/data/${filename}
+  # Without CUSTOM_JAR_NAME, reuse a jar that was already named from the URL's path
+  SERVER=/data/${CUSTOM_JAR_NAME:-$(basename "${CUSTOM_SERVER}")}
 
-  if [[ -f ${SERVER} ]] && ! isTrue "$FORCE_REDOWNLOAD"; then
+  if [[ -f ${SERVER} ]] && ! isTrue "${FORCE_REDOWNLOAD:-false}"; then
     log "Using previously downloaded jar at ${SERVER}"
   else
-   log "Downloading custom server jar from ${CUSTOM_SERVER} ..."
-   if ! curl -fsSL -o "${SERVER}" "${CUSTOM_SERVER}"; then
+    getArgs=(--output-filename)
+    if [[ ${CUSTOM_JAR_NAME} ]]; then
+      getArgs+=(-o "${SERVER}")
+    else
+      getArgs+=(-o /data)
+    fi
+    if ! isTrue "${FORCE_REDOWNLOAD:-false}"; then
+      getArgs+=(--skip-existing)
+    fi
+
+    log "Downloading custom server jar from ${CUSTOM_SERVER} ..."
+    if ! SERVER=$(get "${getArgs[@]}" "${CUSTOM_SERVER}"); then
       logError "Failed to download from ${CUSTOM_SERVER}"
       exit 2
     fi
   fi
+  export SERVER
 
 elif [[ -f ${CUSTOM_SERVER} ]]; then
   export SERVER=${CUSTOM_SERVER}
