@@ -119,9 +119,9 @@ fi
 
 expandedDOpts=
 if [ -n "$JVM_DD_OPTS" ]; then
-      for dopt in $JVM_DD_OPTS
+      for dopt in ${JVM_DD_OPTS//,/ }
       do
-          expandedDOpts="${expandedDOpts} -D${dopt/:/=}"
+          expandedDOpts="${expandedDOpts} -D${dopt/[:=]/=}"
       done
 fi
 
