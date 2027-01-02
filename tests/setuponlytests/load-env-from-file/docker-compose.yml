@@ -10,9 +10,9 @@ services:
       DEBUG: "true"
       # the following are only used to speed up test execution
       TYPE: CUSTOM
-      CUSTOM_SERVER: /servers/fake.jar
+      CUSTOM_SERVER: /servers/run.sh
       VERSION: 1.18.1
     volumes:
       - ./data:/data
       - ./load-env.env:/test/load-env.env
-      - ./fake.jar:/servers/fake.jar
+      - ./fake.jar:/servers/run.sh
